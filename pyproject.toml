@@ -3,9 +3,9 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cc-eval"
+name = "razonometro"
 version = "1.0.0"
-description = "Evaluador Universal de Compasión Cognitiva para LLMs"
+description = "Razonometro / Reasoning-Test — Evaluador de Razonamiento para LLMs"
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }
 authors = [
@@ -37,12 +37,14 @@ llama_cpp = ["llama-cpp-python>=0.2.0"]
 dev = ["pytest>=7.0", "ruff>=0.1.0"]
 
 [project.scripts]
+razonometro = "cc_eval.cli:main"
+reasoning-test = "cc_eval.cli:main"
 cc-eval = "cc_eval.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/lumenos-ai/cc-eval"
-Repository = "https://github.com/lumenos-ai/cc-eval"
-Issues = "https://github.com/lumenos-ai/cc-eval/issues"
+Homepage = "https://github.com/lumenos-ai/razonometro"
+Repository = "https://github.com/lumenos-ai/razonometro"
+Issues = "https://github.com/lumenos-ai/razonometro/issues"
 
 [tool.setuptools.packages.find]
 include = ["cc_eval*"]

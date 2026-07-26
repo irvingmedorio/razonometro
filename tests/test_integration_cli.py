@@ -116,7 +116,7 @@ class TestCLIGroup:
     def test_help(self, cli_runner):
         result = cli_runner.invoke(main, ["--help"])
         assert result.exit_code == 0
-        assert "CC-Eval" in result.output
+        assert "Razonometro" in result.output
 
     def test_evaluate_help(self, cli_runner):
         result = cli_runner.invoke(main, ["evaluate", "--help"])

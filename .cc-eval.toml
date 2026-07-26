@@ -1,0 +1,5 @@
+[cc-eval]
+mode = "regex"
+dynamic = true
+dynamic_count = 5
+api_base = "http://localhost:11434/v1"
