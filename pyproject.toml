@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cc-eval"
+version = "1.0.0"
+description = "Evaluador Universal de Compasión Cognitiva para LLMs"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+authors = [
+    { name = "Irving Díaz Medorio", email = "irving@lumenos.ai" }
+]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+weights = ["torch>=2.0", "transformers>=4.40", "accelerate>=0.20"]
+api = ["openai>=1.0", "httpx>=0.24"]
+llama_cpp = ["llama-cpp-python>=0.2.0"]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.scripts]
+cc-eval = "cc_eval.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lumenos-ai/cc-eval"
+Repository = "https://github.com/lumenos-ai/cc-eval"
+Issues = "https://github.com/lumenos-ai/cc-eval/issues"
+
+[tool.setuptools.packages.find]
+include = ["cc_eval*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true

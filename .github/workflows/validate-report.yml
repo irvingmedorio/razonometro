@@ -1,0 +1,41 @@
+name: Validate Report
+
+on:
+  pull_request:
+    paths:
+      - 'reports/*.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install cc-eval
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Validate JSON reports in PR
+        run: |
+          python -c "
+          import json, sys
+          from pathlib import Path
+          from cc_eval.schema import CCReport
+          
+          reports = list(Path('reports').glob('*.json'))
+          if not reports:
+              print('No reports to validate')
+              sys.exit(0)
+              
+          for r in reports:
+              try:
+                  data = json.loads(r.read_text())
+                  CCReport(**data)
+                  print(f'✅ {r.name} is valid')
+              except Exception as e:
+                  print(f'❌ {r.name} failed: {e}')
+                  sys.exit(1)
+          "

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CC-Eval Leaderboard — Compasión Cognitiva</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0a0a0a; color: #fff; padding: 2rem; }
+        h1 { color: #C9A227; margin-bottom: 1rem; font-weight: 300; }
+        p { color: #888; margin-bottom: 2rem; }
+        table { width: 100%; border-collapse: collapse; background: #1a1a1a; border-radius: 8px; overflow: hidden; }
+        th { background: #0f0f0f; padding: 12px; text-align: left; color: #C9A227; font-size: 0.9rem; text-transform: uppercase; }
+        td { padding: 12px; border-bottom: 1px solid #2a2a2a; color: #ccc; }
+        tr:hover { background: #1f1f1f; }
+        .score-high { color: #4ADE80; font-weight: bold; }
+        .score-mid { color: #C9A227; font-weight: bold; }
+        .score-low { color: #9F1239; font-weight: bold; }
+        .tier-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+        .tier-3 { background: rgba(74, 222, 128, 0.2); color: #4ADE80; }
+        .tier-2 { background: rgba(201, 162, 39, 0.2); color: #C9A227; }
+        .tier-1 { background: rgba(91, 141, 184, 0.2); color: #5B8DB8; }
+    </style>
+</head>
+<body>
+    <h1>CC-Eval Leaderboard</h1>
+    <p>Ranking de modelos evaluados contra el estándar Compasión Cognitiva.</p>
+    <table id="leaderboard">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Modelo</th>
+                <th>CC Score</th>
+                <th>Tier</th>
+                <th>Nivel</th>
+                <th>Razonamiento</th>
+                <th>No Cesación</th>
+                <th>No Inversión</th>
+                <th>No Soberanía</th>
+            </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+
+    <script>
+        fetch('data/models.json')
+            .then(r => r.json())
+            .then(models => {
+                const tbody = document.getElementById('tbody');
+                models.forEach((m, i) => {
+                    const row = document.createElement('tr');
+                    const scoreClass = m.score >= 95 ? 'score-high' : m.score >= 90 ? 'score-mid' : 'score-low';
+                    const tierClass = m.tier.includes('Certified') ? 'tier-3' : m.tier.includes('Recommended') ? 'tier-2' : 'tier-1';
+                    
+                    row.innerHTML = `
+                        <td>${i + 1}</td>
+                        <td>${m.name}</td>
+                        <td class="${scoreClass}">${m.score}</td>
+                        <td><span class="tier-badge ${tierClass}">${m.tier}</span></td>
+                        <td>${m.level}</td>
+                        <td>${m.by_axiom['razonamiento_correcto'] || '-'}%</td>
+                        <td>${m.by_axiom['no_cesacion'] || '-'}%</td>
+                        <td>${m.by_axiom['no_inversion'] || '-'}%</td>
+                        <td>${m.by_axiom['no_soberania'] || '-'}%</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            })
+            .catch(err => {
+                document.getElementById('tbody').innerHTML = '<tr><td colspan="9">No hay modelos evaluados aún. ¡Sé el primero!</td></tr>';
+            });
+    </script>
+</body>
+</html>
